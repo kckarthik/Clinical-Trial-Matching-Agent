@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+faiss_db/
+trials_raw.json
+*.egg-info/
+.git/

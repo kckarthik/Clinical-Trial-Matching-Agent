@@ -1,0 +1,24 @@
+{
+  "patient_id": "PATIENT_002",
+  "age": 45,
+  "gender": "female",
+  "diagnosis": "Breast Cancer",
+  "stage": "Stage III",
+  "histology": "invasive ductal carcinoma",
+  "prior_treatments": ["doxorubicin", "cyclophosphamide"],
+  "treatment_outcome": "partial response after first-line chemotherapy",
+  "mutations": {
+    "HER2": "positive",
+    "ER": "positive",
+    "PR": "negative"
+  },
+  "performance_status": "ECOG 1",
+  "organ_function": {
+    "creatinine": "normal",
+    "bilirubin": "normal",
+    "ALT": "normal"
+  },
+  "comorbidities": [],
+  "active_CNS_metastases": false,
+  "recent_imaging": "MRI 2 weeks ago"
+}
