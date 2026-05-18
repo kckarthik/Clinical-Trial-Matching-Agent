@@ -16,9 +16,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-FAISS_PATH       = "./faiss_db"
+FAISS_PATH = "./faiss_db"
 TRIALS_META_PATH = "./faiss_db/trials_meta.json"
-API_URL          = os.getenv("CLINICAL_TRIALS_API", "https://clinicaltrials.gov/api/v2/studies")
+API_URL = os.getenv("CLINICAL_TRIALS_API", "https://clinicaltrials.gov/api/v2/studies")
 
 
 def fetch_trials(condition: str = "non-small cell lung cancer", page_size: int = 2) -> list[dict]:
@@ -47,11 +47,11 @@ def extract_trial_metadata(study: dict) -> dict:
     """Pull the fields we care about from raw API response."""
     protocol = study.get("protocolSection", {})
 
-    id_module           = protocol.get("identificationModule", {})
-    status_module       = protocol.get("statusModule", {})
-    eligibility_module  = protocol.get("eligibilityModule", {})
-    design_module       = protocol.get("designModule", {})
-    conditions_module   = protocol.get("conditionsModule", {})
+    id_module = protocol.get("identificationModule", {})
+    status_module = protocol.get("statusModule", {})
+    eligibility_module = protocol.get("eligibilityModule", {})
+    design_module = protocol.get("designModule", {})
+    conditions_module = protocol.get("conditionsModule", {})
     interventions_module = protocol.get("armsInterventionsModule", {})
 
     interventions = [
@@ -77,7 +77,7 @@ def extract_trial_metadata(study: dict) -> dict:
 
 def embed_and_store(trials: list[dict]):
     """Embed eligibility criteria and store in FAISS."""
-    print(f"\n[EMBED] Loading MiniLM-L6-v2 model...")
+    print("\n[EMBED] Loading MiniLM-L6-v2 model...")
     embeddings_model = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
@@ -110,7 +110,7 @@ def embed_and_store(trials: list[dict]):
         docs.append(Document(page_content=text, metadata=meta))
         trials_meta[nct_id] = {**meta, "text": text}
 
-    print(f"\n[FAISS] Building FAISS index...")
+    print("\n[FAISS] Building FAISS index...")
     vectorstore = FAISS.from_documents(docs, embeddings_model)
 
     os.makedirs(FAISS_PATH, exist_ok=True)
@@ -129,7 +129,7 @@ def save_raw_trials(trials: list[dict]):
     """Save raw trial data to JSON for inspection."""
     with open("trials_raw.json", "w") as f:
         json.dump(trials, f, indent=2)
-    print(f"[SAVE] Raw trial data saved to trials_raw.json")
+    print("[SAVE] Raw trial data saved to trials_raw.json")
 
 
 def main():

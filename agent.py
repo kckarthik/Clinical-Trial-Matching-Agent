@@ -20,7 +20,7 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_ollama import ChatOllama
 from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage, SystemMessage
-from langgraph.graph import StateGraph, END
+from langgraph.graph import StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 from typing_extensions import TypedDict
@@ -28,10 +28,11 @@ from typing_extensions import TypedDict
 load_dotenv()
 
 # ── Config ────────────────────────────────────────────────────────────────────
-OLLAMA_MODEL     = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
-OLLAMA_BASE_URL  = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-FAISS_PATH       = os.getenv("FAISS_PATH", "./faiss_db")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+FAISS_PATH = os.getenv("FAISS_PATH", "./faiss_db")
 TRIALS_META_PATH = os.getenv("TRIALS_META_PATH", "./faiss_db/trials_meta.json")
+
 
 # ── Simple Console Tracer ─────────────────────────────────────────────────────
 class ConsoleTracer:
@@ -104,6 +105,7 @@ def load_index():
 
 
 load_index()
+
 
 # ── Tools ─────────────────────────────────────────────────────────────────────
 
@@ -274,11 +276,12 @@ graph.add_edge("tools", "agent")
 
 app = graph.compile()
 
+
 # ── Run ───────────────────────────────────────────────────────────────────────
 
 def run_matching(patient_profile: str):
     """Run the full agentic matching loop for a patient."""
-    from patient import format_patient_for_agent, TEST_PATIENT
+    from patient import TEST_PATIENT
 
     # Reload index each run so CLI picks up any changes made via /setup
     load_index()
@@ -295,10 +298,10 @@ Give a final recommendation for each trial.
 
     tracer.log("run_matching", {"patient": TEST_PATIENT["id"], "query_length": len(query)})
 
-    print(f"\n{'='*60}")
+    print("\n" + "=" * 60)
     print(f"  PATIENT: {TEST_PATIENT['id']}")
-    print(f"  QUERY: Finding and analysing trial eligibility...")
-    print(f"{'='*60}")
+    print("  QUERY: Finding and analysing trial eligibility...")
+    print("=" * 60)
 
     t0 = time.time()
     final_state = app.invoke({"messages": [HumanMessage(content=query)]})
@@ -307,9 +310,9 @@ Give a final recommendation for each trial.
     final_message = final_state["messages"][-1]
     result = final_message.content
 
-    print(f"\n{'='*60}")
-    print(f"  FINAL AGENT RECOMMENDATION")
-    print(f"{'='*60}")
+    print("\n" + "=" * 60)
+    print("  FINAL AGENT RECOMMENDATION")
+    print("=" * 60)
     print(result)
     print(f"\n[TIMING] Total agent runtime: {total_time:.1f}s")
     print(f"[TIMING] Agent steps taken: {tracer.step}")

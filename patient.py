@@ -30,8 +30,13 @@ TEST_PATIENT = {
     "recent_imaging": "CT scan 3 weeks ago"
 }
 
+
 def format_patient_for_agent(patient: dict) -> str:
     """Convert patient dict to a plain-English profile string for the agent."""
+    m = patient['mutations']
+    o = patient['organ_function']
+    mol = f"EGFR {m['EGFR']}, ALK {m['ALK']}, PD-L1 {m['PD_L1']}"
+    org = f"Creatinine {o['creatinine']}, Bilirubin {o['bilirubin']}, ALT {o['ALT']}"
     return f"""
 Patient ID: {patient['id']}
 Age: {patient['age']} years old
@@ -40,9 +45,9 @@ Primary Diagnosis: {patient['diagnosis']}, {patient['stage']}
 Histology: {patient['histology']}
 Prior Treatments: {', '.join(patient['prior_treatments'])}
 Treatment History: {patient['treatment_outcome']}
-Molecular Profile: EGFR {patient['mutations']['EGFR']}, ALK {patient['mutations']['ALK']}, PD-L1 {patient['mutations']['PD_L1']}
+Molecular Profile: {mol}
 Performance Status: {patient['performance_status']}
-Organ Function: Creatinine {patient['organ_function']['creatinine']}, Bilirubin {patient['organ_function']['bilirubin']}, ALT {patient['organ_function']['ALT']}
+Organ Function: {org}
 Comorbidities: {', '.join(patient['comorbidities'])}
 Active CNS Metastases: {patient['active_CNS_metastases']}
 Recent Imaging: {patient['recent_imaging']}

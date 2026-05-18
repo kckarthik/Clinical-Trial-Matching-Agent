@@ -31,8 +31,8 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_core.documents import Document
 from langchain_ollama import ChatOllama
 from langchain_core.tools import tool
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-from langgraph.graph import StateGraph, END
+from langchain_core.messages import HumanMessage, SystemMessage
+from langgraph.graph import StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 from typing import Annotated
@@ -41,11 +41,11 @@ from typing_extensions import TypedDict
 load_dotenv()
 
 # ── Config ────────────────────────────────────────────────────────────────────
-OLLAMA_MODEL     = os.getenv("OLLAMA_MODEL", "phi3:mini")
-OLLAMA_BASE_URL  = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-FAISS_PATH       = "./faiss_db"
-TRIALS_META_PATH = "./faiss_db/trials_meta.json"
-CT_API_URL       = os.getenv("CLINICAL_TRIALS_API", "https://clinicaltrials.gov/api/v2/studies")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+FAISS_PATH = os.getenv("FAISS_PATH", "./faiss_db")
+TRIALS_META_PATH = os.getenv("TRIALS_META_PATH", "./faiss_db/trials_meta.json")
+CT_API_URL = os.getenv("CLINICAL_TRIALS_API", "https://clinicaltrials.gov/api/v2/studies")
 
 # ── Globals (loaded once at startup) ─────────────────────────────────────────
 embeddings_model: Optional[HuggingFaceEmbeddings] = None
@@ -124,7 +124,9 @@ class PatientProfile(BaseModel):
     stage: str = Field(..., example="Stage IIIB")
     histology: Optional[str] = Field(None, example="adenocarcinoma")
     prior_treatments: list[str] = Field(..., example=["cisplatin", "pemetrexed"])
-    treatment_outcome: Optional[str] = Field(None, example="progressive disease after first-line platinum-based chemotherapy")
+    treatment_outcome: Optional[str] = Field(
+        None, example="progressive disease after first-line platinum-based chemotherapy"
+    )
     mutations: Optional[dict] = Field(None, example={"EGFR": "negative", "ALK": "negative", "PD_L1": "unknown"})
     performance_status: Optional[str] = Field(None, example="ECOG 1")
     organ_function: Optional[dict] = Field(None, example={"creatinine": "normal", "bilirubin": "normal"})
